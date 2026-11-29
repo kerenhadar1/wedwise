@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#f6eee8" />
-<title>WedWise | Product Demo Dashboard</title>
+<title>WedWise | Product Case Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -33,8 +33,27 @@ h1{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:.98;margin:
 .arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.arch-card{position:relative}.arch-card .num{width:30px;height:30px;border-radius:10px;background:#f0e1d7;color:#775748;display:grid;place-items:center;font-weight:800;font-size:11px;margin-bottom:12px}.arch-card h3{font-size:14px}.arch-card p{color:var(--muted);font-size:11px;margin:0}.flow{margin-top:18px;padding:18px;background:#2f2927;color:#f9f3ef;border-radius:20px;overflow:auto}.flow code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;white-space:pre;line-height:1.8}.tech{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tech span{background:#fff;border:1px solid var(--line);padding:7px 9px;border-radius:10px;font-size:10px;font-weight:700}
 .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature .icon{font-size:20px}.feature h3{margin:8px 0 5px}.feature p{font-size:11px;color:var(--muted);margin:0}.feature ul{padding-left:18px;margin:10px 0 0;color:#6f625c;font-size:10px}.feature li{margin:5px 0}
 .footer{padding:28px 0 50px;color:var(--muted);font-size:10px}.footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
-@media(max-width:900px){h1{font-size:48px}.hero-grid,.dashboard,.countdown{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr 1fr}.arch-grid,.feature-grid{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}.count-side{justify-content:flex-start}}
-@media(max-width:560px){.wrap{padding:0 14px}.topbar .wrap{min-height:66px}.brand small{display:none}.actions .btn:first-child{display:none}.hero{padding-top:38px}h1{font-size:42px}.hero-card .mini{grid-template-columns:1fr}.mini-stat.big{grid-column:auto}.metric-grid,.arch-grid,.feature-grid{grid-template-columns:1fr}.section-title{align-items:flex-start;flex-direction:column}.count-number{font-size:64px}.venue-table{min-width:690px}.table-scroll{overflow:auto}.tabs{flex-wrap:nowrap;overflow:auto;padding-bottom:4px}}
+
+.case-study{padding:18px 0 18px}
+.case-intro{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.case-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.case-card.accent{background:linear-gradient(145deg,#fffdfb,#f5e7de);border-color:#ddc7b8}
+.case-card h2{font-family:"Cormorant Garamond",serif;font-size:36px;line-height:1.05;margin:5px 0 12px}
+.case-card h3{font-size:14px;margin:0 0 8px}.case-card p{color:#6d605a;font-size:12px;margin:0}
+.case-card p+p{margin-top:9px}
+.case-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.case-meta .meta{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.case-meta span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}.case-meta strong{display:block;font-size:12px;margin-top:5px}
+.case-section{padding:24px 0 28px}.case-heading{max-width:760px;margin-bottom:18px}.case-heading h2{font-family:"Cormorant Garamond",serif;font-size:40px;line-height:1;margin:6px 0 10px}.case-heading p{color:var(--muted);font-size:12px;margin:0}
+.problem-grid,.contrib-grid,.challenge-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.problem-list{margin:14px 0 0;padding-left:18px;color:#6c5e58;font-size:11px}.problem-list li{margin:8px 0}
+.solution-stack{display:grid;gap:10px;margin-top:14px}.solution-item{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid #eee4dd}.solution-item:first-child{border-top:0}.solution-item b{width:28px;height:28px;border-radius:9px;background:#f0e1d7;color:#795747;display:grid;place-items:center;font-size:10px}.solution-item strong{display:block;font-size:11px}.solution-item small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.contrib-card{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}.contrib-icon{width:38px;height:38px;border-radius:12px;background:#f1e3da;color:#8c6553;display:grid;place-items:center;font-size:16px}.contrib-card h3{margin:1px 0 4px;font-size:13px}.contrib-card p{font-size:10.5px;color:var(--muted);margin:0}
+.decision-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.decision{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px}.decision strong{display:block;font-size:11px;margin-bottom:6px}.decision p{font-size:10px;color:var(--muted);margin:0}
+.challenge-card{position:relative;overflow:hidden}.challenge-card:before{content:"";position:absolute;right:-26px;top:-26px;width:86px;height:86px;border-radius:50%;background:#f2e5dc}.challenge-card>*{position:relative}.challenge-card .label{display:inline-flex;padding:4px 7px;border-radius:999px;background:#f4ebe5;color:#755749;font-size:9px;font-weight:800;margin-bottom:9px}.challenge-card h3{font-size:13px}.challenge-card p{font-size:10.5px;color:var(--muted);margin:0}.challenge-card .result{margin-top:10px;padding-top:10px;border-top:1px solid #eee4dd;color:#53685a;font-size:10px;font-weight:700}
+.outcome{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}.outcome .cta{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#fffdfb,#f3e3d9)}.outcome h2{font-family:"Cormorant Garamond",serif;font-size:42px;line-height:1;margin:5px 0 12px}.outcome p{font-size:12px;color:var(--muted)}.outcome-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.proof-list{display:grid;gap:10px}.proof{padding:12px 0;border-bottom:1px solid #eee4dd}.proof:last-child{border-bottom:0}.proof strong{display:block;font-size:11px}.proof span{font-size:10px;color:var(--muted)}
+.demo-divider{margin-top:26px;padding-top:28px;border-top:1px solid var(--line)}
+@media(max-width:900px){h1{font-size:48px}.hero-grid,.dashboard,.countdown,.case-intro,.problem-grid,.outcome{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr 1fr}.arch-grid,.feature-grid,.contrib-grid,.challenge-grid{grid-template-columns:1fr 1fr}.case-meta{grid-template-columns:1fr 1fr}.decision-strip{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}.count-side{justify-content:flex-start}}
+@media(max-width:560px){.wrap{padding:0 14px}.topbar .wrap{min-height:66px}.brand small{display:none}.actions .btn:first-child{display:none}.hero{padding-top:38px}h1{font-size:42px}.hero-card .mini{grid-template-columns:1fr}.mini-stat.big{grid-column:auto}.metric-grid,.arch-grid,.feature-grid,.contrib-grid,.challenge-grid,.case-meta{grid-template-columns:1fr}.section-title{align-items:flex-start;flex-direction:column}.count-number{font-size:64px}.venue-table{min-width:690px}.table-scroll{overflow:auto}.tabs{flex-wrap:nowrap;overflow:auto;padding-bottom:4px}}
 </style>
 </head>
 <body>
@@ -52,9 +71,9 @@ h1{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:.98;margin:
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="kicker">Personal product project</div>
+      <div class="kicker">Product case study · Personal project</div>
       <h1>Plan a wedding with one smart workspace.</h1>
-      <p class="lead">WedWise centralizes venue research, vendor management, budget tracking, guest planning, reminders, wedding-day timelines and decision support in one responsive web app, with a native iOS path through Capacitor.</p>
+      <p class="lead">WedWise is an end-to-end wedding planning platform I designed and built to turn a fragmented planning process into one structured workspace. The product combines decision support, cloud data, search, budgeting and a native iOS path.</p>
       <div class="hero-pills"><span class="pill">HTML / CSS / JavaScript</span><span class="pill">Supabase</span><span class="pill">Edge Functions</span><span class="pill">GitHub Pages</span><span class="pill">Capacitor</span><span class="pill">Codemagic</span></div>
     </div>
     <div class="hero-card">
@@ -69,6 +88,100 @@ h1{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:.98;margin:
     </div>
   </div>
 </section>
+
+<section class="case-study" id="case-study">
+  <div class="wrap">
+    <div class="case-meta">
+      <div class="meta"><span>Role</span><strong>Product owner & builder</strong></div>
+      <div class="meta"><span>Focus</span><strong>Product, UX, data & deployment</strong></div>
+      <div class="meta"><span>Platform</span><strong>Responsive web + iOS path</strong></div>
+      <div class="meta"><span>Status</span><strong>Functional cloud-backed prototype</strong></div>
+    </div>
+
+    <div class="case-intro">
+      <div class="case-card">
+        <div class="kicker">Problem</div>
+        <h2>Wedding planning is fragmented across too many tools.</h2>
+        <p>Couples often move between spreadsheets, WhatsApp, notes, venue websites, payment reminders and guest lists. Information becomes duplicated, decisions are hard to compare, and important details are easy to lose.</p>
+        <ul class="problem-list">
+          <li>Venue and vendor research lives separately from actual decisions.</li>
+          <li>Price comparisons miss extras, minimum commitments and date fit.</li>
+          <li>Tasks, payments, guests and event-day logistics are disconnected.</li>
+          <li>Most tools organize data, but do not actively support decisions.</li>
+        </ul>
+      </div>
+      <div class="case-card accent">
+        <div class="kicker">Solution</div>
+        <h2>One planning workspace that connects research to action.</h2>
+        <p>WedWise brings the planning journey into a single responsive product and turns saved information into actionable workflows.</p>
+        <div class="solution-stack">
+          <div class="solution-item"><b>01</b><div><strong>Discover</strong><small>Search venues, vendors and preparation locations using wedding-specific relevance.</small></div></div>
+          <div class="solution-item"><b>02</b><div><strong>Compare</strong><small>Rank options using weighted criteria, effective price per guest and date fit.</small></div></div>
+          <div class="solution-item"><b>03</b><div><strong>Manage</strong><small>Track budget, guests, payments, reminders, checklists and saved options.</small></div></div>
+          <div class="solution-item"><b>04</b><div><strong>Execute</strong><small>Coordinate the wedding-day timeline and produce a final event summary.</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap">
+    <div class="case-heading"><div class="kicker">My contribution</div><h2>From product idea to working system.</h2><p>I led the product decisions and built the project iteratively, translating real planning needs into features, testing them in practice and connecting the frontend, cloud backend and deployment workflow.</p></div>
+    <div class="contrib-grid">
+      <div class="case-card contrib-card"><div class="contrib-icon">◎</div><div><h3>Product definition</h3><p>Defined the planning flow, feature requirements, user states and what should count as meaningful progress rather than simply adding screens.</p></div></div>
+      <div class="case-card contrib-card"><div class="contrib-icon">◇</div><div><h3>UX & interaction design</h3><p>Designed mobile-first flows for venue cards, comparisons, guests, reminders, payments, timelines and progressive disclosure for complex forms.</p></div></div>
+      <div class="case-card contrib-card"><div class="contrib-icon">{ }</div><div><h3>Application implementation</h3><p>Built and iterated the responsive HTML/CSS/JavaScript application, including calculations, state-driven rendering and import/export workflows.</p></div></div>
+      <div class="case-card contrib-card"><div class="contrib-icon">☁</div><div><h3>Backend integration</h3><p>Configured Supabase Authentication, per-user cloud state, Row Level Security and Edge Functions for protected search workflows.</p></div></div>
+      <div class="case-card contrib-card"><div class="contrib-icon">⌕</div><div><h3>Search & ranking logic</h3><p>Refined venue, vendor and bridal-preparation search quality, filtering generic results and using wedding-specific signals instead of raw search output.</p></div></div>
+      <div class="case-card contrib-card"><div class="contrib-icon">↗</div><div><h3>Deployment & iOS path</h3><p>Deployed the web app with GitHub Pages and configured Capacitor + Codemagic to successfully build the project for an iOS Simulator without a local Mac.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap">
+    <div class="case-heading"><div class="kicker">Product decisions</div><h2>Designing for decisions, not just data entry.</h2><p>Several product choices were made specifically to reduce planning friction and make the app useful during real decision-making.</p></div>
+    <div class="decision-strip">
+      <div class="decision"><strong>Weighted venue comparison</strong><p>Subjective ratings are combined with price fit, date fit and user-defined importance instead of relying on a single generic score.</p></div>
+      <div class="decision"><strong>Effective price per guest</strong><p>Venue cost includes per-person pricing, minimum guest commitments, fixed fees and selected extras before comparison.</p></div>
+      <div class="decision"><strong>Completion-aware workflow</strong><p>The home screen recommends the next planning stage based on actual progress, not simply the last page visited.</p></div>
+      <div class="decision"><strong>Progressive disclosure</strong><p>Long venue forms use collapsible sections so users can quickly enter a meal price without opening every advanced field.</p></div>
+      <div class="decision"><strong>Cloud-first personal data</strong><p>Authenticated users get isolated state in Supabase so planning data can follow them across devices.</p></div>
+      <div class="decision"><strong>Web first, native-ready</strong><p>The same product core stays usable as a web/PWA experience while Capacitor provides a path to native contacts and other device capabilities.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap">
+    <div class="case-heading"><div class="kicker">Challenges</div><h2>Technical and product problems solved along the way.</h2></div>
+    <div class="challenge-grid">
+      <div class="case-card challenge-card"><span class="label">STATE & UX</span><h3>Complex cards were resetting during edits</h3><p>Re-rendering a venue card could collapse the section the user was actively editing. The UI was changed to preserve accordion state across updates.</p><div class="result">Result: faster quote editing with less interaction friction.</div></div>
+      <div class="case-card challenge-card"><span class="label">SEARCH QUALITY</span><h3>Generic web search produced noisy recommendations</h3><p>Search logic was refined with source-specific queries, type filters and wedding-specific signals, while avoiding fabricated price or availability data.</p><div class="result">Result: more specific and saveable real-world options.</div></div>
+      <div class="case-card challenge-card"><span class="label">SECURITY</span><h3>API secrets could not live in frontend code</h3><p>External search requests were moved behind Supabase Edge Functions, while user data was protected with authentication and Row Level Security.</p><div class="result">Result: public frontend without exposing private API keys.</div></div>
+      <div class="case-card challenge-card"><span class="label">IOS BUILD</span><h3>Native iOS build without owning a Mac</h3><p>The web product was wrapped with Capacitor and connected to Codemagic's cloud macOS environment. The Xcode project workflow was debugged until the simulator build passed.</p><div class="result">Result: successful cloud-built iOS Simulator version.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap outcome">
+    <div class="case-card cta">
+      <div><div class="kicker">Outcome</div><h2>A functional product, not only a UI concept.</h2><p>WedWise now includes authenticated cloud data, venue and vendor workflows, weighted comparisons, budget and payment tracking, guest management, reminders, inspiration, wedding-day coordination and a native-ready iOS path.</p></div>
+      <div class="outcome-actions"><a class="btn primary" href="./index.html">Open live app</a><a class="btn" href="https://github.com/kerenhadar1/wedwise" target="_blank" rel="noreferrer">View GitHub repository</a></div>
+    </div>
+    <div class="case-card"><div class="kicker">Technical proof points</div><div class="proof-list">
+      <div class="proof"><strong>Cloud-backed multi-user state</strong><span>Supabase Auth + RLS + per-user state</span></div>
+      <div class="proof"><strong>Protected search layer</strong><span>Supabase Edge Functions keep API secrets server-side</span></div>
+      <div class="proof"><strong>Responsive PWA deployment</strong><span>GitHub Pages + manifest + service worker</span></div>
+      <div class="proof"><strong>Successful iOS simulator build</strong><span>Capacitor + Codemagic + Xcode cloud environment</span></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap demo-divider"><div class="case-heading"><div class="kicker">Interactive portfolio demo</div><h2>Explore the product.</h2><p>The following tabs use sample data to demonstrate the main product flows without exposing personal information.</p></div></div>
 
 <section class="tabs-wrap">
   <div class="wrap"><div class="tabs">
