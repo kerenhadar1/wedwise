@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f6eee8" />
+<title>WedWise | Product Demo Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ef; --surface:#fffdfb; --surface2:#fbf6f2; --ink:#403532; --muted:#7d6f69;
+  --rose:#b98973; --rose2:#9d6d5a; --soft:#ead8cc; --line:#e8ddd5; --green:#657c6d; --gold:#ad8b4e;
+  --shadow:0 14px 40px rgba(85,64,53,.08); --radius:22px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#fbf8f5 0,#f4eee8 100%);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}.wrap{max-width:1240px;margin:auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(251,248,245,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(232,221,213,.9)}
+.topbar .wrap{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#f3e4da,#dbc0af);font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;border:1px solid #d9c3b5}
+.brand strong{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;border-color:transparent}
+.hero{padding:58px 0 30px}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}.kicker{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rose2)}
+h1{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:.98;margin:10px 0 18px;letter-spacing:-.02em}.lead{font-size:17px;color:#695c57;max-width:720px}.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.pill{background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:999px;color:#6d5d56;font-size:11px;font-weight:700}.hero-card{background:linear-gradient(145deg,#fffdfb,#f5e7de);border:1px solid #dfcbbd;border-radius:30px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-card:after{content:"✿";position:absolute;left:16px;bottom:-10px;font-size:92px;color:#dcc4b5;opacity:.35}.hero-card .mini{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini-stat{background:rgba(255,255,255,.68);border:1px solid rgba(230,215,205,.8);border-radius:17px;padding:15px}.mini-stat span{display:block;color:var(--muted);font-size:10px}.mini-stat strong{display:block;margin-top:4px;font-size:22px}.mini-stat.big{grid-column:1/-1}.mini-stat.big strong{font-family:"Cormorant Garamond",serif;font-size:44px}.demo-badge{position:absolute;right:18px;top:18px;background:#fff7ea;color:#886324;border:1px solid #ead3a7;padding:6px 9px;border-radius:999px;font-size:10px;font-weight:800}
+.tabs-wrap{padding:12px 0 28px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;color:#70625c}.tab.active{background:#ead8cc;color:#5f473d;border-color:#d9bcaa}
+.panel{display:none}.panel.active{display:block}.section{padding:14px 0 44px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:16px}.section-title h2{font-family:"Cormorant Garamond",serif;font-size:36px;margin:0}.section-title p{margin:0;color:var(--muted);font-size:12px}
+.dashboard{display:grid;grid-template-columns:1.4fr .8fr;gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}.card h3{margin:0 0 6px;font-size:15px}.muted{color:var(--muted);font-size:11px}.countdown{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;background:linear-gradient(135deg,#fffdfa,#f1e1d7)}.count-number{font-family:"Cormorant Garamond",serif;font-size:78px;line-height:.9;color:#59443b;margin:10px 0}.count-side{display:flex;align-items:center;justify-content:center}.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--rose) 0 72%,#eee2d9 72% 100%);position:relative}.ring:after{content:"";width:116px;height:116px;background:#fffaf6;border-radius:50%;position:absolute}.ring-content{position:relative;z-index:1;text-align:center}.ring-content strong{display:block;font-size:28px}.ring-content span{font-size:10px;color:var(--muted)}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px}.metric span{font-size:10px;color:var(--muted)}.metric strong{display:block;font-size:22px;margin-top:4px}.metric small{display:block;color:var(--green);font-size:10px;margin-top:3px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.task{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #efe6df}.task:last-child{border-bottom:0}.dot{width:9px;height:9px;border-radius:50%;background:var(--rose);margin-top:5px}.task strong{display:block;font-size:12px}.task span{display:block;color:var(--muted);font-size:10px;margin-top:2px}.bar{height:8px;border-radius:99px;background:#eee4dd;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#c29680,#a87560);border-radius:99px}.budget-row{display:flex;justify-content:space-between;align-items:end;margin:14px 0}.budget-row strong{font-size:26px}.budget-row span{font-size:10px;color:var(--muted)}
+.venue-table{width:100%;border-collapse:collapse;font-size:11px}.venue-table th,.venue-table td{text-align:left;padding:11px 8px;border-bottom:1px solid #eee4dd}.venue-table th{color:var(--muted);font-size:10px}.score{font-weight:800;color:var(--rose2)}.tag{display:inline-block;padding:4px 7px;border-radius:999px;background:#f4ebe5;color:#765c4f;font-size:9px;font-weight:700}.winner{background:#edf4ef;color:#4d6858}.stars{letter-spacing:1px;color:#9b795f}
+.arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.arch-card{position:relative}.arch-card .num{width:30px;height:30px;border-radius:10px;background:#f0e1d7;color:#775748;display:grid;place-items:center;font-weight:800;font-size:11px;margin-bottom:12px}.arch-card h3{font-size:14px}.arch-card p{color:var(--muted);font-size:11px;margin:0}.flow{margin-top:18px;padding:18px;background:#2f2927;color:#f9f3ef;border-radius:20px;overflow:auto}.flow code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;white-space:pre;line-height:1.8}.tech{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tech span{background:#fff;border:1px solid var(--line);padding:7px 9px;border-radius:10px;font-size:10px;font-weight:700}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature .icon{font-size:20px}.feature h3{margin:8px 0 5px}.feature p{font-size:11px;color:var(--muted);margin:0}.feature ul{padding-left:18px;margin:10px 0 0;color:#6f625c;font-size:10px}.feature li{margin:5px 0}
+.footer{padding:28px 0 50px;color:var(--muted);font-size:10px}.footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:900px){h1{font-size:48px}.hero-grid,.dashboard,.countdown{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr 1fr}.arch-grid,.feature-grid{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}.count-side{justify-content:flex-start}}
+@media(max-width:560px){.wrap{padding:0 14px}.topbar .wrap{min-height:66px}.brand small{display:none}.actions .btn:first-child{display:none}.hero{padding-top:38px}h1{font-size:42px}.hero-card .mini{grid-template-columns:1fr}.mini-stat.big{grid-column:auto}.metric-grid,.arch-grid,.feature-grid{grid-template-columns:1fr}.section-title{align-items:flex-start;flex-direction:column}.count-number{font-size:64px}.venue-table{min-width:690px}.table-scroll{overflow:auto}.tabs{flex-wrap:nowrap;overflow:auto;padding-bottom:4px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">W</span><span><strong>WedWise</strong><small>Smart wedding planning platform</small></span></a>
+    <div class="actions">
+      <a class="btn" href="https://github.com/kerenhadar1/wedwise" target="_blank" rel="noreferrer">View source</a>
+      <a class="btn primary" href="./index.html">Open live app</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Personal product project</div>
+      <h1>Plan a wedding with one smart workspace.</h1>
+      <p class="lead">WedWise centralizes venue research, vendor management, budget tracking, guest planning, reminders, wedding-day timelines and decision support in one responsive web app, with a native iOS path through Capacitor.</p>
+      <div class="hero-pills"><span class="pill">HTML / CSS / JavaScript</span><span class="pill">Supabase</span><span class="pill">Edge Functions</span><span class="pill">GitHub Pages</span><span class="pill">Capacitor</span><span class="pill">Codemagic</span></div>
+    </div>
+    <div class="hero-card">
+      <span class="demo-badge">DEMO DATA</span>
+      <div class="mini">
+        <div class="mini-stat big"><span>Planning status</span><strong>72% complete</strong></div>
+        <div class="mini-stat"><span>Saved venues</span><strong>6</strong></div>
+        <div class="mini-stat"><span>Booked vendors</span><strong>4 / 7</strong></div>
+        <div class="mini-stat"><span>Guest list</span><strong>248</strong></div>
+        <div class="mini-stat"><span>Budget tracked</span><strong>₪142K</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tabs-wrap">
+  <div class="wrap"><div class="tabs">
+    <button class="tab active" data-tab="product">Product dashboard</button>
+    <button class="tab" data-tab="venues">Venue comparison</button>
+    <button class="tab" data-tab="features">Feature set</button>
+    <button class="tab" data-tab="architecture">Architecture</button>
+  </div></div>
+</section>
+
+<div class="panel active" id="product">
+<section class="section"><div class="wrap">
+  <div class="section-title"><div><div class="kicker">Demo workspace</div><h2>Product dashboard</h2></div><p>Static sample data for portfolio presentation</p></div>
+  <div class="dashboard">
+    <div>
+      <div class="card countdown">
+        <div><div class="kicker">Wedding countdown</div><div class="count-number">184</div><div class="muted">days until the big day</div><div class="hero-pills"><span class="pill">Friday afternoon</span><span class="pill">Central Israel</span><span class="pill">250 guests</span></div></div>
+        <div class="count-side"><div class="ring"><div class="ring-content"><strong>72%</strong><span>planning progress</span></div></div></div>
+      </div>
+      <div class="metric-grid">
+        <div class="metric"><span>Saved venues</span><strong>6</strong><small>3 finalists</small></div>
+        <div class="metric"><span>Booked vendors</span><strong>4</strong><small>3 remaining</small></div>
+        <div class="metric"><span>Guests</span><strong>248</strong><small>186 confirmed</small></div>
+        <div class="metric"><span>Tasks completed</span><strong>67%</strong><small>12 upcoming</small></div>
+      </div>
+      <div class="two-col">
+        <div class="card"><h3>Upcoming tasks</h3><div class="muted">Priority-based planning flow</div>
+          <div class="task"><i class="dot"></i><div><strong>Finalize venue shortlist</strong><span>Due this week</span></div></div>
+          <div class="task"><i class="dot"></i><div><strong>Review photographer contract</strong><span>Payment milestone included</span></div></div>
+          <div class="task"><i class="dot"></i><div><strong>Complete guest groups</strong><span>For seating and RSVP</span></div></div>
+          <div class="task"><i class="dot"></i><div><strong>Build wedding-day timeline</strong><span>Owners and reminders</span></div></div>
+        </div>
+        <div class="card"><h3>Budget snapshot</h3><div class="muted">Committed, paid and remaining</div>
+          <div class="budget-row"><div><span>Total target</span><strong>₪180,000</strong></div><div style="text-align:right"><span>Committed</span><strong>₪142,400</strong></div></div>
+          <div class="bar"><i style="width:79%"></i></div><div class="muted" style="margin-top:8px">₪91,300 paid · ₪51,100 remaining on committed items</div>
+        </div>
+      </div>
+    </div>
+    <div class="card"><h3>Planning stages</h3><div class="muted">Completion-aware workflow</div>
+      <div class="task"><i class="dot" style="background:var(--green)"></i><div><strong>1. Vision & setup</strong><span>Complete</span></div></div>
+      <div class="task"><i class="dot" style="background:var(--green)"></i><div><strong>2. Budget & guests</strong><span>Complete</span></div></div>
+      <div class="task"><i class="dot"></i><div><strong>3. Venues & vendors</strong><span>In progress</span></div></div>
+      <div class="task"><i class="dot" style="background:#d7c9c0"></i><div><strong>4. Styling & logistics</strong><span>Next</span></div></div>
+      <div class="task"><i class="dot" style="background:#d7c9c0"></i><div><strong>5. Wedding day</strong><span>Upcoming</span></div></div>
+      <div style="margin-top:18px"><div class="muted">Overall completion</div><div class="bar"><i style="width:72%"></i></div></div>
+      <div style="margin-top:20px;padding:14px;border-radius:15px;background:#f8f1eb"><strong style="font-size:12px">Next recommended action</strong><p class="muted" style="margin:6px 0 0">Compare venue finalists using weighted criteria, effective price per guest and date fit.</p></div>
+    </div>
+  </div>
+</div></section></div>
+
+<div class="panel" id="venues">
+<section class="section"><div class="wrap">
+  <div class="section-title"><div><div class="kicker">Decision support</div><h2>Venue comparison</h2></div><p>Weighted scoring based on the couple's priorities</p></div>
+  <div class="card table-scroll"><table class="venue-table">
+    <thead><tr><th>Venue</th><th>Google</th><th>Effective price / guest</th><th>Price fit</th><th>Date fit</th><th>Food</th><th>Atmosphere</th><th>Service</th><th>Weighted score</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Venue A</strong><br><span class="tag winner">Finalist</span></td><td><span class="stars">★★★★★</span><br>4.7 · 1.2K reviews</td><td>₪462</td><td>8/10</td><td>10/10</td><td>9/10</td><td>9/10</td><td>8/10</td><td class="score">8.9</td></tr>
+      <tr><td><strong>Venue B</strong><br><span class="tag">Visited</span></td><td><span class="stars">★★★★★</span><br>4.6 · 890 reviews</td><td>₪438</td><td>9/10</td><td>6/10</td><td>8/10</td><td>10/10</td><td>9/10</td><td class="score">8.3</td></tr>
+      <tr><td><strong>Venue C</strong><br><span class="tag">Visited</span></td><td><span class="stars">★★★★★</span><br>4.8 · 640 reviews</td><td>₪510</td><td>6/10</td><td>9/10</td><td>10/10</td><td>8/10</td><td>8/10</td><td class="score">8.1</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two-col" style="margin-top:16px">
+    <div class="card"><h3>Why weighted scoring?</h3><p class="muted">The app separates objective data from subjective fit. Missing data is not treated as zero, and users can control the weight of price, date, food, atmosphere, service and other criteria.</p></div>
+    <div class="card"><h3>Cost model</h3><p class="muted">Venue estimates combine per-guest pricing, minimum guest commitments, fixed venue fees and selected extras to calculate an effective price per guest.</p></div>
+  </div>
+</div></section></div>
+
+<div class="panel" id="features">
+<section class="section"><div class="wrap">
+  <div class="section-title"><div><div class="kicker">End-to-end workflow</div><h2>Core features</h2></div><p>Designed around real wedding-planning decisions</p></div>
+  <div class="feature-grid">
+    <div class="card feature"><div class="icon">⌕</div><h3>Smart venue & vendor search</h3><p>Search, rank, save and enrich real-world options.</p><ul><li>Google-based discovery</li><li>Wedding-specific relevance</li><li>Manual save and notes</li></ul></div>
+    <div class="card feature"><div class="icon">↔</div><h3>Decision comparison</h3><p>Compare finalists using customizable weighted criteria.</p><ul><li>Price and date fit</li><li>Personal ratings</li><li>Effective price / guest</li></ul></div>
+    <div class="card feature"><div class="icon">₪</div><h3>Budget & payments</h3><p>Track target budget, committed costs and payment schedules.</p><ul><li>Deposits</li><li>Upcoming payments</li><li>Remaining balances</li></ul></div>
+    <div class="card feature"><div class="icon">◎</div><h3>Guests & seating</h3><p>Manage party size, groups, RSVP and seating support.</p><ul><li>Excel/CSV import</li><li>WhatsApp RSVP</li><li>Native contacts path</li></ul></div>
+    <div class="card feature"><div class="icon">✓</div><h3>Checklist & reminders</h3><p>Chronological tasks, ownership and planning-stage progress.</p><ul><li>Category completion</li><li>Calendar export</li><li>Payment reminders</li></ul></div>
+    <div class="card feature"><div class="icon">◷</div><h3>Wedding-day timeline</h3><p>Coordinate events, locations, owners and notes for the event day.</p><ul><li>Auto sorting</li><li>Responsible person</li><li>Completion tracking</li></ul></div>
+  </div>
+</div></section></div>
+
+<div class="panel" id="architecture">
+<section class="section"><div class="wrap">
+  <div class="section-title"><div><div class="kicker">Behind the product</div><h2>Technical architecture</h2></div><p>Cloud-backed web app with an iOS-native path</p></div>
+  <div class="arch-grid">
+    <div class="card arch-card"><div class="num">01</div><h3>Frontend</h3><p>Responsive HTML, CSS and JavaScript application deployed with GitHub Pages and packaged as a PWA.</p></div>
+    <div class="card arch-card"><div class="num">02</div><h3>Backend & auth</h3><p>Supabase Authentication, row-level security and per-user JSON state for isolated cloud data.</p></div>
+    <div class="card arch-card"><div class="num">03</div><h3>Search services</h3><p>Supabase Edge Functions protect API secrets and orchestrate external search/ranking logic.</p></div>
+    <div class="card arch-card"><div class="num">04</div><h3>iOS packaging</h3><p>Capacitor wraps the web application in a native shell for device capabilities such as contacts.</p></div>
+    <div class="card arch-card"><div class="num">05</div><h3>Cloud build</h3><p>Codemagic provides the macOS/Xcode build environment, enabling iOS builds without a local Mac.</p></div>
+    <div class="card arch-card"><div class="num">06</div><h3>Data model</h3><p>Centralized state includes venues, vendors, guests, budget, gifts, reminders, inspiration and timeline data.</p></div>
+  </div>
+  <div class="flow"><code>User
+  ↓
+WedWise Web / PWA / Capacitor iOS shell
+  ↓
+HTML + CSS + JavaScript
+  ↓
+Supabase Auth + RLS + User State
+  ↓
+Supabase Edge Functions
+  ↓
+External search services
+
+Deployment: GitHub Pages   |   Native build: GitHub → Codemagic → Xcode</code></div>
+  <div class="tech"><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Supabase</span><span>PostgreSQL</span><span>Edge Functions</span><span>GitHub Pages</span><span>PWA</span><span>Capacitor</span><span>Codemagic</span><span>Xcode Cloud Build</span></div>
+</div></section></div>
+</main>
+
+<footer class="footer"><div class="wrap"><span>WedWise · Personal product project</span><span>Portfolio demo uses sample data only</span></div></footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+const panels=[...document.querySelectorAll('.panel')];
+tabs.forEach(tab=>tab.addEventListener('click',()=>{
+  tabs.forEach(t=>t.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  tab.classList.add('active');
+  const panel=document.getElementById(tab.dataset.tab);
+  if(panel) panel.classList.add('active');
+  window.scrollTo({top:document.querySelector('.tabs-wrap').offsetTop-70,behavior:'smooth'});
+}));
+</script>
+</body>
+</html>
