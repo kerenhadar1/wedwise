@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>WedWise v2.6.0 - Wedding Planning Workspace</title>
+<title>WedWise v2.6.1 - Wedding Planning Workspace</title>
 <style>
 
 :root{
@@ -2412,7 +2412,7 @@ h1,h2,h3,.ww19-wordmark,.ww19-card-title,.ww19-hero-label{
 
 
 
-/* WedWise v2.5.5 - preparation place */
+/* WedWise v2.6.1 - preparation place: fixed mobile date + lodging filter */
 .prep-search-card{margin-bottom:16px}
 .prep-type-pills{margin-top:4px}
 .prep-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
@@ -2428,7 +2428,10 @@ h1,h2,h3,.ww19-wordmark,.ww19-card-title,.ww19-hero-label{
 .prep-details summary::after{content:"＋";color:var(--accent);font-size:19px}.prep-details[open] summary::after{content:"−"}
 .prep-chosen{border-color:#cda98e;box-shadow:0 12px 28px rgba(158,111,87,.11)}
 .prep-search-summary{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-@media(max-width:850px){.prep-results,.prep-saved-grid{grid-template-columns:1fr}.prep-result-card,.prep-saved-card{padding:15px}.prep-card-actions .btn,.prep-card-actions a.btn{flex:1 1 auto;text-align:center}.prep-details .detail-grid,.prep-details .detail-grid.two{grid-template-columns:1fr!important}}
+.prep-search-card .field{min-width:0}
+.prep-search-card input[type="date"]{width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block}
+.prep-lodging-pills{margin-top:4px}
+@media(max-width:850px){.prep-results,.prep-saved-grid{grid-template-columns:1fr}.prep-result-card,.prep-saved-card{padding:15px}.prep-card-actions .btn,.prep-card-actions a.btn{flex:1 1 auto;text-align:center}.prep-details .detail-grid,.prep-details .detail-grid.two{grid-template-columns:1fr!important}.prep-search-card .grid.two{grid-template-columns:minmax(0,1fr)!important}.prep-search-card input,.prep-search-card select,.prep-search-card textarea{max-width:100%;min-width:0;width:100%;box-sizing:border-box}.prep-search-card input[type="date"]{-webkit-appearance:none;appearance:none;min-height:48px;padding-inline:12px}}
 </style>
 
 <meta name="theme-color" content="#f7e8e2">
@@ -3568,6 +3571,14 @@ aside .brand-lockup-centered .brand small{
         <label><input type="radio" name="prepPlaceType" value="villa"><span>וילה</span></label>
         <label><input type="radio" name="prepPlaceType" value="apartment"><span>דירה</span></label>
         <label><input type="radio" name="prepPlaceType" value="hotel"><span>מלון</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label>לינה</label>
+      <div id="prepLodgingPills" class="ww21-style-pills prep-lodging-pills">
+        <label><input type="radio" name="prepOvernight" value="any" checked><span>לא משנה</span></label>
+        <label><input type="radio" name="prepOvernight" value="yes"><span>עם לינה</span></label>
+        <label><input type="radio" name="prepOvernight" value="no"><span>ללא לינה</span></label>
       </div>
     </div>
     <div class="grid two">
@@ -6559,9 +6570,11 @@ function ensurePrepPlace(p){
  if(!p.contact)p.contact="";if(!p.availability)p.availability="";if(!p.checkIn)p.checkIn="";if(!p.checkOut)p.checkOut="";if(p.overnight===undefined)p.overnight="unknown";if(p.parking===undefined)p.parking="unknown";if(!p.capacity)p.capacity="";if(!p.notes)p.notes="";if(!p.rating)p.rating=0; if(!p.reviewCount)p.reviewCount=0;if(!p.status)p.status="saved";if(!p.recommendation)p.recommendation=null;return p;
 }
 function selectedPrepType(){return document.querySelector('input[name="prepPlaceType"]:checked')?.value||"any"}
+function selectedPrepOvernight(){return document.querySelector('input[name="prepOvernight"]:checked')?.value||"any"}
 function loadPrepSearchControls(){
- const s=state.prepSearch||{type:"any",location:"",date:"",preferences:""};
+ const s=state.prepSearch||{type:"any",overnight:"any",location:"",date:"",preferences:""};
  const radio=document.querySelector(`input[name="prepPlaceType"][value="${CSS.escape(s.type||"any")}"]`)||document.querySelector('input[name="prepPlaceType"][value="any"]');if(radio)radio.checked=true;
+ const overnightRadio=document.querySelector(`input[name="prepOvernight"][value="${CSS.escape(s.overnight||"any")}"]`)||document.querySelector('input[name="prepOvernight"][value="any"]');if(overnightRadio)overnightRadio.checked=true;
  const loc=byId("prepSearchLocation"),date=byId("prepSearchDate"),prefs=byId("prepSearchPreferences");
  if(loc&&document.activeElement!==loc)loc.value=s.location||((state.setup.regions||[])[0]||"");
  if(date&&document.activeElement!==date)date.value=s.date||state.setup.weddingDate||"";
@@ -6572,18 +6585,18 @@ function togglePrepManualForm(force){const f=byId("prepManualForm");if(!f)return
 async function searchPrepPlaces(forceRefresh=false){
  const btn=byId("prepSearchBtn"),refresh=byId("prepRefreshBtn"),status=byId("prepSearchStatus");if(!btn||!status)return;
  const location=String(byId("prepSearchLocation")?.value||"").trim();if(!location)return alert("הכניסי מיקום או אזור לחיפוש");
- state.prepSearch={type:selectedPrepType(),location,date:byId("prepSearchDate")?.value||"",preferences:String(byId("prepSearchPreferences")?.value||"").trim()};persist();
+ state.prepSearch={type:selectedPrepType(),overnight:selectedPrepOvernight(),location,date:byId("prepSearchDate")?.value||"",preferences:String(byId("prepSearchPreferences")?.value||"").trim()};persist();
  btn.disabled=true;if(refresh)refresh.disabled=true;btn.textContent="מחפשת...";status.className="status";status.innerHTML='<span class="search-loading"><span class="spinner"></span><span>מחפשת מקומות התארגנות ספציפיים באזור שבחרת...</span></span>';byId("prepRecommendationResults").innerHTML="";
  try{
-  const response=await protectedSearchFetch({entityType:"prepPlace",prepType:state.prepSearch.type,prepLocation:location,prepDate:state.prepSearch.date,prepPreferences:state.prepSearch.preferences,regions:state.setup.regions||[],forceRefresh:!!forceRefresh});
+  const response=await protectedSearchFetch({entityType:"prepPlace",prepType:state.prepSearch.type,prepLocation:location,prepDate:state.prepSearch.date,prepPreferences:state.prepSearch.preferences,prepOvernight:state.prepSearch.overnight,regions:state.setup.regions||[],forceRefresh:!!forceRefresh});
   let data={};try{data=await response.json()}catch(e){}
   if(!response.ok||!data.success)throw new Error(data.error||`החיפוש נכשל (${response.status})`);
   state.prepRecommendations=Array.isArray(data.prepPlaces)?data.prepPlaces:[];persist();renderPrepRecommendations();status.className="status good";status.textContent=state.prepRecommendations.length?`נמצאו ${state.prepRecommendations.length} מקומות להתארגנות`:`לא נמצאו כרגע תוצאות. נסי מיקום אחר או סוג אחר.`;renderSearchFreshness("prepSearchFreshness",data.cache);
  }catch(err){console.error(err);status.className="status error";status.textContent="לא הצלחתי להשלים את החיפוש: "+(err?.message||"שגיאה לא ידועה")}
  finally{btn.disabled=false;if(refresh)refresh.disabled=false;btn.textContent="✨ חיפוש מקומות"}
 }
-function renderPrepRecommendations(){const box=byId("prepRecommendationResults");if(!box)return;const rows=state.prepRecommendations||[];if(!rows.length){box.innerHTML="";return}box.innerHTML=rows.map((p,i)=>{const saved=prepPlaceSaved(p.name),sources=(p.sourceDomains||[]).slice(0,4),reasons=(p.reasons||[]).slice(0,4),checks=(p.thingsToCheck||[]).slice(0,4);return `<div class="prep-result-card"><div class="between"><div><div class="muted small">${esc(prepTypeLabel(p.prepType||state.prepSearch.type))}</div><h3>${esc(p.name)}</h3></div>${p.overallScore?`<span class="badge">WedWise ${p.overallScore}%</span>`:""}</div><div class="muted small">${esc(p.address||"כתובת לא נמצאה")}</div><div class="prep-meta">${p.rating?`<span>Google ${p.rating}/5</span>`:""}${p.reviewCount?`<span>${Number(p.reviewCount).toLocaleString()} ביקורות</span>`:""}${sources.map(d=>`<span>${esc(sourceLabel(d))}</span>`).join("")}</div>${reasons.length?`<ul class="evidence-list small">${reasons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${checks.length?`<ul class="check-list small">${checks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="prep-card-actions"><button class="btn ${saved?"secondary":"primary"}" ${saved?"disabled":""} onclick="savePrepRecommendation(${i})">${saved?"✓ נשמר":"שמירת מקום"}</button>${p.website?`<a class="btn ghost" href="${esc(p.website)}" target="_blank" rel="noopener">אתר</a>`:""}${p.urbanBridesUrl?`<a class="btn ghost" href="${esc(p.urbanBridesUrl)}" target="_blank" rel="noopener">כלות אורבניות</a>`:""}</div></div>`}).join("")}
-function savePrepRecommendation(i){const r=(state.prepRecommendations||[])[i];if(!r||prepPlaceSaved(r.name))return;state.prepPlaces.push(ensurePrepPlace({id:Date.now()+Math.random(),name:r.name||"",type:r.prepType&&r.prepType!=="any"?r.prepType:(state.prepSearch.type!=="any"?state.prepSearch.type:"other"),address:r.address||state.prepSearch.location||"",website:r.website||"",phone:r.phone||"",rating:r.rating||0,reviewCount:r.reviewCount||0,recommendation:r,notes:""}));persist();renderPrepPlaces();renderPrepRecommendations()}
+function renderPrepRecommendations(){const box=byId("prepRecommendationResults");if(!box)return;const rows=state.prepRecommendations||[];if(!rows.length){box.innerHTML="";return}box.innerHTML=rows.map((p,i)=>{const saved=prepPlaceSaved(p.name),sources=(p.sourceDomains||[]).slice(0,4),reasons=(p.reasons||[]).slice(0,4),checks=(p.thingsToCheck||[]).slice(0,4);return `<div class="prep-result-card"><div class="between"><div><div class="muted small">${esc(prepTypeLabel(p.prepType||state.prepSearch.type))}</div><h3>${esc(p.name)}</h3></div>${p.overallScore?`<span class="badge">WedWise ${p.overallScore}%</span>`:""}</div><div class="muted small">${esc(p.address||"כתובת לא נמצאה")}</div><div class="prep-meta">${p.rating?`<span>Google ${p.rating}/5</span>`:""}${p.reviewCount?`<span>${Number(p.reviewCount).toLocaleString()} ביקורות</span>`:""}${state.prepSearch?.overnight==="yes"?`<span>מבוקש: עם לינה</span>`:state.prepSearch?.overnight==="no"?`<span>מבוקש: ללא לינה</span>`:""}${sources.map(d=>`<span>${esc(sourceLabel(d))}</span>`).join("")}</div>${reasons.length?`<ul class="evidence-list small">${reasons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${checks.length?`<ul class="check-list small">${checks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="prep-card-actions"><button class="btn ${saved?"secondary":"primary"}" ${saved?"disabled":""} onclick="savePrepRecommendation(${i})">${saved?"✓ נשמר":"שמירת מקום"}</button>${p.website?`<a class="btn ghost" href="${esc(p.website)}" target="_blank" rel="noopener">אתר</a>`:""}${p.urbanBridesUrl?`<a class="btn ghost" href="${esc(p.urbanBridesUrl)}" target="_blank" rel="noopener">כלות אורבניות</a>`:""}</div></div>`}).join("")}
+function savePrepRecommendation(i){const r=(state.prepRecommendations||[])[i];if(!r||prepPlaceSaved(r.name))return;state.prepPlaces.push(ensurePrepPlace({id:Date.now()+Math.random(),name:r.name||"",type:r.prepType&&r.prepType!=="any"?r.prepType:(state.prepSearch.type!=="any"?state.prepSearch.type:"other"),address:r.address||state.prepSearch.location||"",website:r.website||"",phone:r.phone||"",rating:r.rating||0,reviewCount:r.reviewCount||0,overnight:state.prepSearch.overnight==="any"?"unknown":state.prepSearch.overnight,recommendation:r,notes:""}));persist();renderPrepPlaces();renderPrepRecommendations()}
 function addPrepPlaceManually(){const name=String(byId("prepManualName")?.value||"").trim();if(!name)return alert("הכניסי שם מקום");state.prepPlaces.push(ensurePrepPlace({id:Date.now()+Math.random(),name,type:byId("prepManualType")?.value||"other",address:String(byId("prepManualAddress")?.value||"").trim(),website:String(byId("prepManualWebsite")?.value||"").trim(),phone:String(byId("prepManualPhone")?.value||"").trim(),price:+byId("prepManualPrice")?.value||0,notes:String(byId("prepManualNotes")?.value||"").trim()}));["prepManualName","prepManualAddress","prepManualWebsite","prepManualPhone","prepManualPrice","prepManualNotes"].forEach(id=>{const e=byId(id);if(e)e.value=""});persist();togglePrepManualForm(false);renderPrepPlaces()}
 function updatePrepPlace(id,key,value){const p=state.prepPlaces.find(x=>String(x.id)===String(id));if(!p)return;ensurePrepPlace(p);if(["price"].includes(key))p[key]=Math.max(0,+value||0);else p[key]=value;persist();renderPrepPlaces()}
 function choosePrepPlace(id){state.prepPlaces.forEach(p=>{ensurePrepPlace(p);p.status=String(p.id)===String(id)?"chosen":(p.status==="chosen"?"saved":p.status)});persist();renderPrepPlaces()}
@@ -7760,7 +7773,7 @@ showStorageNoticeIfNeeded();syncMobileNavigation("dashboard");initAuthentication
 </script>
 
 <script>
-const WEDWISE_REPAIR_KEY="ww260_pwa_repaired";
+const WEDWISE_REPAIR_KEY="ww261_pwa_repaired";
 window.addEventListener("load",async()=>{
  if(!("serviceWorker" in navigator)||!/^https?:$/.test(location.protocol))return;
  try{
@@ -7769,7 +7782,7 @@ window.addEventListener("load",async()=>{
      if("caches" in window){const names=await caches.keys();await Promise.all(names.filter(n=>n.startsWith("wedwise-")).map(n=>caches.delete(n)))}
      localStorage.setItem(WEDWISE_REPAIR_KEY,"1");location.reload();return;
    }
-   const reg=await navigator.serviceWorker.register("./sw.js?v=260",{updateViaCache:"none"});await reg.update().catch(()=>{});
+   const reg=await navigator.serviceWorker.register("./sw.js?v=261",{updateViaCache:"none"});await reg.update().catch(()=>{});
  }catch(e){console.warn("PWA init",e)}
 });
 </script>
