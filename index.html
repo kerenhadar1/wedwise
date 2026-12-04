@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>WedWise v2.6.1 - Wedding Planning Workspace</title>
+<title>WedWise v2.6.2 - Wedding Planning Workspace</title>
 <style>
 
 :root{
@@ -4963,7 +4963,7 @@ function applySnapshot(snapshot){
   state.recommendations=Array.isArray(s.recommendations)?s.recommendations:[];state.compareWeights=normalizeCompareWeights(s.compareWeights);
   state.vendors=Array.isArray(s.vendors)?s.vendors:[];state.vendorRecommendations=s.vendorRecommendations||{};
   state.activeVendorCategory=s.activeVendorCategory||"photographer";state.vendorCompareWeights=s.vendorCompareWeights||{};state.reminders=Array.isArray(s.reminders)?s.reminders:[];state.inspirationAlbums=Array.isArray(s.inspirationAlbums)?s.inspirationAlbums:[];state.weddingDayTimeline=Array.isArray(s.weddingDayTimeline)?s.weddingDayTimeline:[];state.weddingSummaryNotes=String(s.weddingSummaryNotes||"");state.prepPlaces=Array.isArray(s.prepPlaces)?s.prepPlaces:[];state.prepRecommendations=Array.isArray(s.prepRecommendations)?s.prepRecommendations:[];state.prepSearch=s.prepSearch||{type:"any",location:"",date:"",preferences:""};
-  state.venues.forEach(ensureVenueDetails);state.vendors.forEach(ensureVendorDetails);persistLocalSnapshot();renderAllForUser();
+  migrateBeautyVendorState();state.venues.forEach(ensureVenueDetails);state.vendors.forEach(ensureVendorDetails);persistLocalSnapshot();renderAllForUser();
  }finally{cloudApplying=false}
 }
 function renderAllForUser(){
@@ -5163,7 +5163,7 @@ function venueStageComplete(){
 }
 
 function vendorStageComplete(){
- const required=["photographer","dj","makeup","hair","dress"];
+ const required=["photographer","dj","beauty","dress"];
  const booked=new Set(
    state.vendors
      .filter(v=>v.booked)
@@ -6433,14 +6433,30 @@ function renderComparison(){
 const VENDOR_CATEGORIES={
  photographer:{label:"צילום",icon:"📷",searchTitle:"צלמים לחתונה",criteria:["התאמת סגנון","איכות תיק עבודות","כימיה אישית","מקצועיות ושירות"]},
  dj:{label:"DJ ומוזיקה",icon:"🎧",searchTitle:"DJ לחתונה",criteria:["התאמה מוזיקלית","אנרגיה והרמת קהל","כימיה אישית","מקצועיות ושירות"]},
- makeup:{label:"איפור",icon:"✨",searchTitle:"מאפרות כלות",criteria:["התאמת סגנון","איכות תיק עבודות","כימיה ונוחות","מקצועיות ושירות"]},
- hair:{label:"שיער",icon:"♡",searchTitle:"מעצבי שיער לכלות",criteria:["התאמת סגנון","איכות תיק עבודות","כימיה ונוחות","מקצועיות ושירות"]},
+ beauty:{label:"איפור ושיער",icon:"✨",searchTitle:"איפור ושיער לכלה",criteria:["התאמת סגנון","איכות תיק עבודות","כימיה ונוחות","מקצועיות ושירות"]},
  dress:{label:"שמלת כלה",icon:"♕",searchTitle:"שמלות כלה וסטודיואים",criteria:["התאמה לסגנון","נוחות והתאמה לגוף","איכות וגימור","שירות וליווי"]},
  design:{label:"עיצוב ופרחים",icon:"❀",searchTitle:"מעצבי אירועים ופרחים",criteria:["התאמת סגנון","יצירתיות ואיכות","גמישות והתאמה","מקצועיות ושירות"]},
  producer:{label:"מפיקים",icon:"✦",searchTitle:"מפיקי ומפיקות חתונות",criteria:["ניסיון וניהול אירוע","סדר ותיאום ספקים","כימיה וזמינות","מקצועיות ושירות"]}
 };
 
 const DEFAULT_VENDOR_WEIGHTS={price:20,c1:20,c2:20,c3:20,c4:20};
+function normalizeVendorCategoryKey(category){
+ const c=String(category||"").trim();
+ return c==="makeup"||c==="hair"?"beauty":(c||"photographer");
+}
+function migrateBeautyVendorState(){
+ if(!state||typeof state!=="object")return;
+ if(Array.isArray(state.vendors))state.vendors.forEach(v=>{if(v)v.category=normalizeVendorCategoryKey(v.category)});
+ const recs=state.vendorRecommendations&&typeof state.vendorRecommendations==="object"?state.vendorRecommendations:{};
+ const merged=[...(Array.isArray(recs.beauty)?recs.beauty:[]),...(Array.isArray(recs.makeup)?recs.makeup:[]),...(Array.isArray(recs.hair)?recs.hair:[])];
+ const seen=new Set();
+ recs.beauty=merged.filter(r=>{const k=String(r?.name||"").trim().toLowerCase();if(!k||seen.has(k))return false;seen.add(k);return true});
+ delete recs.makeup;delete recs.hair;state.vendorRecommendations=recs;
+ const weights=state.vendorCompareWeights&&typeof state.vendorCompareWeights==="object"?state.vendorCompareWeights:{};
+ if(!weights.beauty)weights.beauty=weights.makeup||weights.hair||{...DEFAULT_VENDOR_WEIGHTS};
+ delete weights.makeup;delete weights.hair;state.vendorCompareWeights=weights;
+ state.activeVendorCategory=normalizeVendorCategoryKey(state.activeVendorCategory);
+}
 function defaultVendorQuestions(category){
  const common=[
   "האם אתם פנויים בתאריך החתונה?","מה בדיוק כלול במחיר ומה נחשב תוספת?","מה גובה המקדמה ומתי משלמים את היתרה?","מה תנאי הביטול / דחייה?",
@@ -6449,8 +6465,7 @@ function defaultVendorQuestions(category){
  const byCategory={
   photographer:["אפשר לראות גלריות מלאות של חתונות ולא רק תמונות נבחרות?","מה סגנון העריכה שלכם והאם הוא עקבי בכל הגלריה?","כמה שעות צילום כלולות?","מי הצלם שמגיע בפועל ביום האירוע?","האם יש צלם שני ומתי הוא מומלץ?","האם וידאו / רחפן כלולים או בנפרד?","יש ציוד וגיבוי לקבצים במקרה תקלה?","כמה זמן אחרי החתונה מקבלים טיזר / גלריה מלאה / סרטים?","כמה תמונות ערוכות מקבלים?","האם אלבומים כלולים ומה זמן האספקה?","איך מתנהלים צילומי משפחות ומי עוזר לרכז אנשים?"],
   dj:["איך אתם בונים את הקו המוזיקלי עם הזוג?","אפשר לתת רשימת שירי חובה ורשימת Do Not Play?","איך אתם קוראים קהל ומשלבים גילאים שונים?","מי ה-DJ שמגיע בפועל?","יש ציוד גיבוי מלא?","האם מיקרופונים והגברה לחופה כלולים?","האם אתם מנחים / מדברים במיקרופון במהלך הערב?","מה שעת הסיום ומה עלות הארכה?","אפשר לשמוע סטים או חתונות קודמות?","איך מתאמים שירי חופה, שבירת כוס וריקוד ראשון?"],
-  makeup:["האם מומלץ / אפשר לעשות איפור ניסיון?","כמה זמן מוקצה לאיפור ביום האירוע?","באילו מוצרים עובדים והאם הם מתאימים לעור רגיש?","איך דואגים שהאיפור יחזיק לאורך כל היום?","האם ערכת טאצ'אפ כלולה?","כמה מלוות אפשר לאפר?","יש תוספת על התחלה מוקדמת / נסיעה?","מה קורה במקרה מחלה או חירום?","האם העבודה כוללת ריסים והכנת עור?"],
-  hair:["האם עושים ניסיון שיער?","כמה זמן מוקצה לשיער ביום האירוע?","האם עובדים עם תוספות שיער ומה העלות?","איך מחברים הינומה / אביזרי שיער?","האם אפשר שינוי תסרוקת במהלך הערב?","כמה מלוות אפשר לצרף?","יש תוספת על התחלה מוקדמת / נסיעה?","מה קורה במקרה מחלה או חירום?"],
+  beauty:["האם השירות כולל גם איפור וגם שיער, ואם לא מי נותן כל שירות?","האם מומלץ / אפשר לעשות ניסיון איפור ושיער?","כמה זמן מוקצה לאיפור ולשיער ביום האירוע?","באילו מוצרי איפור עובדים והאם הם מתאימים לעור רגיש?","איך דואגים שהאיפור והשיער יחזיקו לאורך כל היום?","האם ערכת טאצ'אפ כלולה?","האם עובדים עם תוספות שיער ומה העלות?","איך מחברים הינומה / אביזרי שיער?","האם אפשר שינוי תסרוקת במהלך הערב?","כמה מלוות אפשר לצרף לאיפור ו/או שיער?","יש תוספת על התחלה מוקדמת / נסיעה?","מה קורה במקרה מחלה או חירום?","האם העבודה כוללת ריסים והכנת עור?"],
   dress:["מה המחיר הסופי כולל?","כמה מדידות ותיקונים כלולים?","מה לוח הזמנים עד למסירה?","מה גובה המקדמה?","האם השמלה להשכרה או קנייה?","מה קורה במקרה שינוי מידה?","האם הינומה / עליונית / אביזרים כלולים?","האם ניקוי אחרי האירוע כלול?","מתי מתקיימת המדידה האחרונה?"],
   design:["מה בדיוק כלול בהצעת העיצוב?","אפשר לראות אירועים דומים בסגנון שלנו?","אילו פרחים עונתיים זמינים בתאריך?","מה קורה אם פרח מסוים לא זמין?","האם יש הדמיה / סקיצה לפני האירוע?","מי אחראי על הקמה ופירוק?","אילו פריטים הם השכרה וצריך להחזיר?","מה העלות של שינויים בכמויות שולחנות?","האם אתם מתאמים ישירות מול המקום?"],
   producer:["מה כולל הליווי שלכם ומה אתם לוקחים על עצמכם?","האם הליווי הוא רק ביום האירוע או גם בתקופת ההכנות?","האם אתם מנהלים את התקשורת והתיאומים מול כל הספקים?","האם אתם בונים ומנהלים את לו״ז יום החתונה?","כמה אנשי צוות נמצאים באירוע עצמו?","מאיזו שעה אתם מגיעים ומתי מסתיים הליווי?","איך אתם מטפלים בבלת״מים ובעיכובים בזמן אמת?","האם אתם אחראים על תשלומים או מעטפות לספקים ביום האירוע?","האם אתם מלווים גם את הקמת המקום והעיצוב?","אפשר לדבר עם זוגות שליוויתם באירועים דומים?","איך אתם עובדים מול מנהל/ת האירוע מטעם המקום?"]
@@ -6458,6 +6473,7 @@ function defaultVendorQuestions(category){
  return [...common,...(byCategory[category]||[])].map(text=>({text,done:false}));
 }
 function ensureVendorDetails(v){
+ v.category=normalizeVendorCategoryKey(v.category);
  if(!Array.isArray(v.questions))v.questions=defaultVendorQuestions(v.category);
  else{
    const defaults=defaultVendorQuestions(v.category);
@@ -6604,10 +6620,10 @@ function deletePrepPlace(id){if(!confirm("למחוק את מקום ההתארג�
 function prepSelectOptions(value){return `<option value="villa" ${value==="villa"?"selected":""}>וילה</option><option value="apartment" ${value==="apartment"?"selected":""}>דירה</option><option value="hotel" ${value==="hotel"?"selected":""}>מלון</option><option value="other" ${value==="other"?"selected":""}>אחר</option>`}
 function renderPrepPlaces(){loadPrepSearchControls();renderPrepRecommendations();const box=byId("prepSavedPlaces");if(!box)return;state.prepPlaces.forEach(ensurePrepPlace);if(!state.prepPlaces.length){box.innerHTML='<div class="card muted">עדיין לא שמרתם מקומות להתארגנות. אפשר לחפש ברשת או להוסיף מקום ידנית.</div>';return}box.innerHTML=state.prepPlaces.map(p=>`<div class="prep-saved-card ${p.status==="chosen"?"prep-chosen":""}"><div class="between"><div><div class="muted small">${esc(prepTypeLabel(p.type))}</div><h3>${esc(p.name)}</h3><div class="muted small">${esc(p.address||"")}</div></div>${p.status==="chosen"?'<span class="completion-chip">✓ נבחר</span>':""}</div><div class="prep-meta">${p.rating?`<span>Google ${p.rating}/5</span>`:""}${p.reviewCount?`<span>${Number(p.reviewCount).toLocaleString()} ביקורות</span>`:""}${p.price?`<span>${Number(p.price).toLocaleString()} ₪</span>`:""}</div><div class="prep-card-actions">${p.status!=="chosen"?`<button class="btn primary" onclick="choosePrepPlace('${p.id}')">בחרנו במקום</button>`:""}${p.website?`<a class="btn ghost" href="${esc(p.website)}" target="_blank" rel="noopener">אתר</a>`:""}${p.phone?`<a class="btn ghost" href="tel:${esc(p.phone)}">טלפון</a>`:""}<button class="btn danger" onclick="deletePrepPlace('${p.id}')">מחיקה</button></div><details class="prep-details"><summary>פרטים וניהול</summary><div class="detail-grid" style="margin-top:12px"><div class="field"><label>סוג</label><select onchange="updatePrepPlace('${p.id}','type',this.value)">${prepSelectOptions(p.type)}</select></div><div class="field"><label>כתובת / מיקום</label><input value="${esc(p.address)}" onchange="updatePrepPlace('${p.id}','address',this.value)"></div><div class="field"><label>טלפון</label><input type="tel" value="${esc(p.phone)}" onchange="updatePrepPlace('${p.id}','phone',this.value)"></div><div class="field"><label>אתר / קישור</label><input value="${esc(p.website)}" onchange="updatePrepPlace('${p.id}','website',this.value)"></div><div class="field"><label>מחיר</label><input type="number" min="0" value="${p.price||""}" onchange="updatePrepPlace('${p.id}','price',this.value)"></div><div class="field"><label>לכמה אנשים נוח להתארגן?</label><input value="${esc(p.capacity)}" onchange="updatePrepPlace('${p.id}','capacity',this.value)"></div><div class="field"><label>שעת כניסה</label><input type="time" value="${esc(p.checkIn)}" onchange="updatePrepPlace('${p.id}','checkIn',this.value)"></div><div class="field"><label>שעת יציאה</label><input type="time" value="${esc(p.checkOut)}" onchange="updatePrepPlace('${p.id}','checkOut',this.value)"></div><div class="field"><label>אפשר לישון במקום?</label><select onchange="updatePrepPlace('${p.id}','overnight',this.value)"><option value="unknown" ${p.overnight==="unknown"?"selected":""}>לא ידוע</option><option value="yes" ${p.overnight==="yes"?"selected":""}>כן</option><option value="no" ${p.overnight==="no"?"selected":""}>לא</option></select></div><div class="field"><label>חניה</label><select onchange="updatePrepPlace('${p.id}','parking',this.value)"><option value="unknown" ${p.parking==="unknown"?"selected":""}>לא ידוע</option><option value="yes" ${p.parking==="yes"?"selected":""}>יש</option><option value="no" ${p.parking==="no"?"selected":""}>אין / מוגבלת</option></select></div><div class="field"><label>איש קשר</label><input value="${esc(p.contact)}" onchange="updatePrepPlace('${p.id}','contact',this.value)"></div><div class="field"><label>זמינות / תנאים שקיבלנו</label><input value="${esc(p.availability)}" onchange="updatePrepPlace('${p.id}','availability',this.value)"></div></div><div class="field"><label>הערות</label><textarea onchange="updatePrepPlace('${p.id}','notes',this.value)">${esc(p.notes)}</textarea></div></details></div>`).join("")}
 
-function vendorConfig(category=state.activeVendorCategory){return VENDOR_CATEGORIES[category]||VENDOR_CATEGORIES.photographer}
+function vendorConfig(category=state.activeVendorCategory){return VENDOR_CATEGORIES[normalizeVendorCategoryKey(category)]||VENDOR_CATEGORIES.photographer}
 function vendorCategoryLabel(category){return vendorConfig(category).label}
 function vendorRatingOptions(value){let s='<option value="">לא דירגנו</option>';for(let i=1;i<=10;i++)s+=`<option value="${i}" ${+value===i?"selected":""}>${i}</option>`;return s}
-function isSavedVendor(category,name){const n=String(name||"").trim().toLowerCase();return state.vendors.some(v=>v.category===category&&String(v.name||"").trim().toLowerCase()===n)}
+function isSavedVendor(category,name){const c=normalizeVendorCategoryKey(category),n=String(name||"").trim().toLowerCase();return state.vendors.some(v=>normalizeVendorCategoryKey(v.category)===c&&String(v.name||"").trim().toLowerCase()===n)}
 
 function renderVendorCategoryTabs(){
  const box=document.getElementById("vendorCategoryTabs");if(!box)return;
@@ -6615,6 +6631,7 @@ function renderVendorCategoryTabs(){
 }
 
 function setVendorCategory(category){
+ category=normalizeVendorCategoryKey(category);
  if(!VENDOR_CATEGORIES[category])return;
  state.activeVendorCategory=category;persist();
  renderVendorSection();
@@ -6791,7 +6808,7 @@ function populateVendorCompareCategory(){
  select.innerHTML=Object.entries(VENDOR_CATEGORIES).map(([key,c])=>`<option value="${key}">${c.label}</option>`).join("");select.value=state.activeVendorCategory;
 }
 
-function changeVendorCompareCategory(category){state.activeVendorCategory=category;persist();renderVendorCompare()}
+function changeVendorCompareCategory(category){state.activeVendorCategory=normalizeVendorCategoryKey(category);persist();renderVendorCompare()}
 
 function loadVendorWeightInputs(){
  const w=vendorWeights();vwPrice.value=w.price;vwC1.value=w.c1;vwC2.value=w.c2;vwC3.value=w.c3;vwC4.value=w.c4;updateVendorWeightTotal();
@@ -7680,7 +7697,7 @@ function planningProgressMetrics(){
  const setupFields=[Boolean(state.setup.coupleNames),Boolean(state.setup.weddingDate),Number(state.setup.estimatedGuests)>0,Array.isArray(state.setup.regions)&&state.setup.regions.length>0];
  const setupPct=setupFields.filter(Boolean).length/setupFields.length;
  const venuePct=state.venues.some(v=>v.status==="chosen")?1:(state.venues.length?0.45:0);
- const required=["photographer","dj","makeup","hair","dress"];
+ const required=["photographer","dj","beauty","dress"];
  const booked=new Set(state.vendors.filter(v=>v.booked).map(v=>v.category));
  const vendorPct=required.filter(x=>booked.has(x)).length/required.length;
  const items=state.checklist.flatMap(g=>g.items||[]),checkPct=items.length?items.filter(i=>i.done).length/items.length:0;
@@ -7773,7 +7790,7 @@ showStorageNoticeIfNeeded();syncMobileNavigation("dashboard");initAuthentication
 </script>
 
 <script>
-const WEDWISE_REPAIR_KEY="ww261_pwa_repaired";
+const WEDWISE_REPAIR_KEY="ww262_pwa_repaired";
 window.addEventListener("load",async()=>{
  if(!("serviceWorker" in navigator)||!/^https?:$/.test(location.protocol))return;
  try{
@@ -7782,7 +7799,7 @@ window.addEventListener("load",async()=>{
      if("caches" in window){const names=await caches.keys();await Promise.all(names.filter(n=>n.startsWith("wedwise-")).map(n=>caches.delete(n)))}
      localStorage.setItem(WEDWISE_REPAIR_KEY,"1");location.reload();return;
    }
-   const reg=await navigator.serviceWorker.register("./sw.js?v=261",{updateViaCache:"none"});await reg.update().catch(()=>{});
+   const reg=await navigator.serviceWorker.register("./sw.js?v=262",{updateViaCache:"none"});await reg.update().catch(()=>{});
  }catch(e){console.warn("PWA init",e)}
 });
 </script>

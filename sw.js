@@ -1,4 +1,4 @@
-const CACHE="wedwise-v261";
+const CACHE="wedwise-v262";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./hero-floral.jpg"];
 
 self.addEventListener("install",event=>{
